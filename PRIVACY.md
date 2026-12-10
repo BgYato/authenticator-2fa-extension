@@ -31,8 +31,10 @@ It is built so that your data never leaves your device.
 
 - **Camera:** only when you open the QR scanner, and only after the browser asks for your
   permission. The video is processed locally and never saved.
-- **Current tab** (`activeTab`, `scripting`): only on the tab where you open the extension, to
-  read a QR code shown on it, suggest the matching account and fill in the code. Never in the background.
+- **Current tab** (`activeTab`, `scripting`): only on the tab where you open the extension or use
+  the right-click option, to read a QR code shown on it, suggest the matching account and fill in
+  the code. Never in the background.
+- **Context menu** (`contextMenus`): adds "Fill in 2FA code" when you right-click a text field.
 - **Clipboard:** to copy a code and clear it after the time you choose. Reading the clipboard is
   optional and only used to check whether it still contains the copied code.
 - **Storage, alarms, idle, offscreen:** to keep the encrypted vault, auto-lock it and clear the clipboard.
@@ -81,8 +83,10 @@ Authenticator 2FA es una extensión de navegador que muestra códigos de verific
 
 - **Cámara:** solo al abrir el escáner de QR y solo después de que el navegador te pida permiso.
   El vídeo se procesa en local y no se guarda.
-- **Pestaña actual** (`activeTab`, `scripting`): solo en la pestaña donde abres la extensión, para
-  leer un QR que se muestre en ella, sugerir la cuenta y rellenar el código. Nunca en segundo plano.
+- **Pestaña actual** (`activeTab`, `scripting`): solo en la pestaña donde abres la extensión o usas
+  la opción del clic derecho, para leer un QR que se muestre en ella, sugerir la cuenta y rellenar
+  el código. Nunca en segundo plano.
+- **Menú contextual** (`contextMenus`): añade «Rellenar código 2FA» al hacer clic derecho en un campo de texto.
 - **Portapapeles:** para copiar un código y vaciarlo pasado el tiempo que elijas. Leer el
   portapapeles es opcional y solo sirve para comprobar si todavía contiene el código copiado.
 - **Almacenamiento, alarmas, inactividad, documento oculto:** para guardar la bóveda cifrada,

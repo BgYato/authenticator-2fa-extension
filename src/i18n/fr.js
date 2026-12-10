@@ -108,7 +108,9 @@ export default {
   'settings.onBrowserClose': 'À la fermeture du navigateur',
   'settings.autolockHint': 'Se verrouille aussi quand l’écran de l’ordinateur est verrouillé.',
   'settings.autofill': 'Saisir le code dans la page',
-  'settings.autofillHint': 'Quand vous cliquez sur un code, s’il y a un champ prévu dans la page, il y est saisi au lieu d’être copié.',
+  'settings.autofillHint': 'Quand vous cliquez sur un code, s’il y a un champ prévu dans la page, il y est saisi au lieu d’être copié. Vous pouvez aussi faire un clic droit sur un champ → « Saisir le code 2FA ».',
+  'settings.autoSubmit': 'Valider automatiquement',
+  'settings.autoSubmitHint': 'Après avoir saisi le code, clique sur le bouton d’envoi ou de validation de la page.',
   'settings.shortcut': 'Raccourci d’ouverture :',
   'settings.change': 'Modifier',
   'settings.unassigned': 'non défini',
@@ -217,4 +219,7 @@ export default {
   'vault.notBackup': 'Le fichier n’est pas une sauvegarde de cette extension.',
   'vault.backupParams': 'La sauvegarde a des paramètres de chiffrement non valides.',
   'vault.backupWrong': 'Mot de passe incorrect ou sauvegarde endommagée.',
+
+  // Menú contextual
+  'menu.fill': 'Saisir le code 2FA',
 };

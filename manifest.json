@@ -34,7 +34,8 @@
     "alarms",
     "idle",
     "offscreen",
-    "clipboardWrite"
+    "clipboardWrite",
+    "contextMenus"
   ],
   "optional_permissions": [
     "clipboardRead"

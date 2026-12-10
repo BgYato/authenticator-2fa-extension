@@ -235,8 +235,8 @@ async function useCode(acc) {
   // El código se calcula ahora: mientras se confirmaba ha podido cambiar.
   const code = acc.type === 'hotp' ? state.codes.get(acc.id).code : await generateCode(acc);
   const offer = shouldOfferSite(acc, state.site.host);
-  const { autofill } = await vault.getSettings();
-  if (autofill && state.site.host && (await fillInTab(state.site.tabId, code))) {
+  const { autofill, autoSubmit } = await vault.getSettings();
+  if (autofill && state.site.host && (await fillInTab(state.site.tabId, code, await fillTarget(autoSubmit)))) {
     flashRow(acc, t('main.filled'));
     toast(t('main.filled'));
     if (offer) offerSite(acc, { closeAfter: true });
@@ -245,6 +245,16 @@ async function useCode(acc) {
   }
   flashRow(acc, await copyCode(code));
   if (offer) offerSite(acc, { closeAfter: false });
+}
+
+// Si el popup se abrió desde el menú contextual de un campo, se rellena ese campo (y en su marco).
+const CONTEXT_FILL_MAX_AGE = 5 * 60_000;
+
+async function fillTarget(submit) {
+  const { contextFill: cf } = await chrome.storage.session.get('contextFill');
+  if (!cf || cf.tabId !== state.site.tabId || Date.now() - cf.at > CONTEXT_FILL_MAX_AGE) return { submit };
+  await chrome.storage.session.remove('contextFill');
+  return { frameId: cf.frameId, focused: true, submit };
 }
 
 // Aviso antes de usar un código en una web que no es la de la cuenta.

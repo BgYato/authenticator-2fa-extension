@@ -10,7 +10,7 @@ import { t } from './i18n.js';
 
 const PBKDF2_ITERATIONS = 600_000;
 // language: 'auto' (el del navegador) o un código de lib/i18n.js
-const DEFAULT_SETTINGS = { autoLockMinutes: 15, clipboardClearSeconds: 30, autofill: true, language: 'auto' };
+const DEFAULT_SETTINGS = { autoLockMinutes: 15, clipboardClearSeconds: 30, autofill: true, autoSubmit: false, language: 'auto' };
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();

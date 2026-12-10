@@ -1,5 +1,14 @@
 # Cambios
 
+## Sin publicar
+
+- Menú contextual «Rellenar código 2FA» al hacer clic derecho en un campo: si una única cuenta
+  es de confianza para el sitio, rellena ese campo directamente; si no, abre el popup para
+  elegir la cuenta (con los avisos antiphishing) y rellena luego ese mismo campo.
+- Nuevo ajuste «Continuar automáticamente» (desactivado por defecto): tras rellenar el código,
+  pulsa el botón de enviar o continuar de la página.
+- Nuevo permiso `contextMenus` (no muestra advertencia al instalar).
+
 ## 1.0.1 — 2026-11-26
 
 Primera versión publicada en la Chrome Web Store.

@@ -35,7 +35,8 @@ Import your accounts from the **Google Authenticator export QR code**
 - Encrypted backup to export and restore your accounts.
 - Exporting the backup and deleting everything ask for the password again, even if the extension is unlocked.
 - **Accounts for the open site first:** when you open the popup on `github.com`, the GitHub account appears at the top. It is inferred from the service name. If you use an account on a site it doesn't recognize, it asks whether to suggest it there from now on (if you say no, it won't ask again). You can also link domains in "Edit → Sites".
-- **Fill in the code on the page:** when you click a code, if the site has a code field (`one-time-code`, one box per digit, or a field named "code", "otp"…) it is filled in directly instead of copied. It does not submit the form. Can be turned off in Settings.
+- **Fill in the code on the page:** when you click a code, if the site has a code field (`one-time-code`, one box per digit, or a field named "code", "otp"…) it is filled in directly instead of copied. You can also right-click a field → **Fill in 2FA code**: if exactly one account is trusted for the site, that field is filled in directly; otherwise the popup opens to pick the account and then fills in that same field. Can be turned off in Settings.
+- **Continue automatically** (off by default): after filling in the code, it clicks the page's submit or continue button (never cancel, back or resend).
 - **Phishing warning:** if the site is not the account's site but looks like it (`g1thub.com`, `github-login.com`, `github.evil.com`), or the account has linked sites and this is none of them, it warns you before filling in or copying the code. You can cancel, use it once or remember the site.
 - **Keyboard shortcut** `Ctrl+Shift+Y` to open the popup (change it in `chrome://extensions/shortcuts`). With the search box focused, ↑ ↓ pick the account and Enter uses it: shortcut → Enter → code filled in.
 - The clipboard is cleared a few seconds after copying (configurable). Optionally, only if it still contains the code, so whatever you copied afterwards is not erased.
@@ -168,7 +169,7 @@ To add a language:
   is deleted when the browser closes and content scripts cannot access it. This way you don't have to
   type the password every time you open the popup, within the auto-lock window.
 - The extension makes no network requests and loads no remote code. Strict CSP (`script-src 'self'`, no iframes or objects).
-- Permissions: `storage`, `activeTab` and `scripting` (scan the tab, suggest the account and fill in the code; only on the tab where you click the icon or press the shortcut, never in the background), `alarms` and `idle` (auto-lock and lock with the screen), `offscreen` and `clipboardWrite` (clear the clipboard after copying a code; configurable in Settings).
+- Permissions: `storage`, `activeTab` and `scripting` (scan the tab, suggest the account and fill in the code; only on the tab where you click the icon, press the shortcut or use the right-click menu, never in the background), `contextMenus` (the "Fill in 2FA code" right-click option), `alarms` and `idle` (auto-lock and lock with the screen), `offscreen` and `clipboardWrite` (clear the clipboard after copying a code; configurable in Settings).
   None of them shows warnings on install.
   `clipboardRead` is **optional**: it is only requested if you turn on "Don't clear if you copy something else afterwards" and can be revoked by turning it off. It is used solely to compare the clipboard with the copied code before clearing it.
 - A service worker deletes the session key as soon as the inactivity time expires or the screen locks,

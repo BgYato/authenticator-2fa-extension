@@ -119,7 +119,9 @@ export default {
   'settings.onBrowserClose': 'Al cerrar el navegador',
   'settings.autolockHint': 'También se bloquea al bloquear la pantalla del equipo.',
   'settings.autofill': 'Rellenar el código en la página',
-  'settings.autofillHint': 'Al pulsar un código, si la página tiene un campo para él se rellena en vez de copiarse.',
+  'settings.autofillHint': 'Al pulsar un código, si la página tiene un campo para él se rellena en vez de copiarse. También puedes hacer clic derecho en un campo → «Rellenar código 2FA».',
+  'settings.autoSubmit': 'Continuar automáticamente',
+  'settings.autoSubmitHint': 'Tras rellenar el código, pulsa el botón de enviar o continuar de la página.',
   'settings.shortcut': 'Atajo para abrir:',
   'settings.change': 'Cambiar',
   'settings.unassigned': 'sin asignar',
@@ -233,4 +235,7 @@ export default {
   'vault.notBackup': 'El archivo no es una copia de seguridad de esta extensión.',
   'vault.backupParams': 'La copia de seguridad tiene parámetros de cifrado no válidos.',
   'vault.backupWrong': 'Contraseña incorrecta o copia dañada.',
+
+  // Menú contextual
+  'menu.fill': 'Rellenar código 2FA',
 };

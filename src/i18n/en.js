@@ -108,7 +108,9 @@ export default {
   'settings.onBrowserClose': 'When the browser closes',
   'settings.autolockHint': 'It also locks when the computer screen is locked.',
   'settings.autofill': 'Fill in the code on the page',
-  'settings.autofillHint': 'When you click a code, if the page has a field for it, it is filled in instead of copied.',
+  'settings.autofillHint': 'When you click a code, if the page has a field for it, it is filled in instead of copied. You can also right-click a field → “Fill in 2FA code”.',
+  'settings.autoSubmit': 'Continue automatically',
+  'settings.autoSubmitHint': 'After filling in the code, click the page’s submit or continue button.',
   'settings.shortcut': 'Shortcut to open:',
   'settings.change': 'Change',
   'settings.unassigned': 'not set',
@@ -217,4 +219,7 @@ export default {
   'vault.notBackup': 'The file is not a backup from this extension.',
   'vault.backupParams': 'The backup has invalid encryption parameters.',
   'vault.backupWrong': 'Incorrect password or damaged backup.',
+
+  // Menú contextual
+  'menu.fill': 'Fill in 2FA code',
 };

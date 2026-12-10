@@ -108,7 +108,9 @@ export default {
   'settings.onBrowserClose': 'Ao fechar o navegador',
   'settings.autolockHint': 'Também bloqueia quando a tela do computador é bloqueada.',
   'settings.autofill': 'Preencher o código na página',
-  'settings.autofillHint': 'Ao clicar em um código, se a página tiver um campo para ele, ele é preenchido em vez de copiado.',
+  'settings.autofillHint': 'Ao clicar em um código, se a página tiver um campo para ele, ele é preenchido em vez de copiado. Você também pode clicar com o botão direito em um campo → “Preencher código 2FA”.',
+  'settings.autoSubmit': 'Continuar automaticamente',
+  'settings.autoSubmitHint': 'Depois de preencher o código, clica no botão de enviar ou continuar da página.',
   'settings.shortcut': 'Atalho para abrir:',
   'settings.change': 'Alterar',
   'settings.unassigned': 'não definido',
@@ -217,4 +219,7 @@ export default {
   'vault.notBackup': 'O arquivo não é um backup desta extensão.',
   'vault.backupParams': 'O backup tem parâmetros de criptografia inválidos.',
   'vault.backupWrong': 'Senha incorreta ou backup danificado.',
+
+  // Menú contextual
+  'menu.fill': 'Preencher código 2FA',
 };
