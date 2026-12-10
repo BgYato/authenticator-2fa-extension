@@ -1,6 +1,6 @@
 # Privacy Policy — Authenticator 2FA
 
-*Last updated: November 26, 2026* · [Versión en español](#política-de-privacidad--authenticator-2fa)
+*Last updated: December 10, 2026* · [Versión en español](#política-de-privacidad--authenticator-2fa)
 
 Authenticator 2FA is a browser extension that shows two-factor authentication (2FA) codes.
 It is built so that your data never leaves your device.
@@ -8,8 +8,8 @@ It is built so that your data never leaves your device.
 ## Data the extension handles
 
 - **2FA accounts:** service name, account name and secret key of each account you import.
-- **Settings:** language, auto-lock time, clipboard and autofill preferences, and the websites
-  you associate with each account.
+- **Settings:** language, auto-lock time, list order, clipboard and autofill preferences, the
+  websites you associate with each account and which accounts you pin.
 
 ## How it is stored
 
@@ -52,7 +52,7 @@ Questions or issues: [github.com/BgYato/authenticator-2fa-extension/issues](http
 
 # Política de privacidad — Authenticator 2FA
 
-*Última actualización: 26 de noviembre de 2026*
+*Última actualización: 10 de diciembre de 2026*
 
 Authenticator 2FA es una extensión de navegador que muestra códigos de verificación en dos pasos
 (2FA). Está hecha para que tus datos no salgan nunca de tu equipo.
@@ -60,8 +60,8 @@ Authenticator 2FA es una extensión de navegador que muestra códigos de verific
 ## Datos que maneja
 
 - **Cuentas 2FA:** nombre del servicio, nombre de la cuenta y clave secreta de cada cuenta que importes.
-- **Ajustes:** idioma, tiempo de autobloqueo, preferencias de portapapeles y autorrelleno, y los
-  sitios web que asocies a cada cuenta.
+- **Ajustes:** idioma, tiempo de autobloqueo, orden de la lista, preferencias de portapapeles y
+  autorrelleno, los sitios web que asocies a cada cuenta y qué cuentas fijas.
 
 ## Cómo se guardan
 

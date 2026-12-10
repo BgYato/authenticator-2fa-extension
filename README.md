@@ -6,7 +6,7 @@ Chrome extension (Manifest V3) to view your 2FA codes (TOTP/HOTP) right in the b
 Import your accounts from the **Google Authenticator export QR code**
 (`otpauth-migration://`), from standard `otpauth://` QR codes and links, or by entering the key manually.
 
-**Version 1.0.1** · Made by [Andrés Yate](https://github.com/BgYato) · [MIT](LICENSE) license · [Privacy policy](PRIVACY.md) · [Changelog](CHANGELOG.md)
+**Version 1.1.0** · Made by [Andrés Yate](https://github.com/BgYato) · [MIT](LICENSE) license · [Privacy policy](PRIVACY.md) · [Changelog](CHANGELOG.md)
 
 **[Install from the Chrome Web Store](https://chromewebstore.google.com/detail/authenticator-2fa/eodaapdidnjppknfoflnfhlapogjkehg)**
 
@@ -28,6 +28,8 @@ Import your accounts from the **Google Authenticator export QR code**
 - Each service gets an avatar with its initial and a fixed color, so you can spot it at a glance.
 - When you use a code, the row itself confirms whether it was filled in or copied.
 - Copy a code with one click, search, rename and delete accounts.
+- **List order:** by date added or alphabetically (Settings → General), with pinned accounts (★, from Edit) always on top.
+- **Move an account to another app:** in Edit, “Show QR code” displays the account's `otpauth://` QR code to scan with your phone (or copy the link). It asks for your password, like exporting a backup. The QR code is generated locally, with no external library.
 - Duplicate detection when importing.
 - **Encrypted vault:** AES-GCM 256 with a key derived from your master password (PBKDF2-SHA256, 600,000 iterations).
 - Configurable auto-lock (5 min, 15 min, 1 h or when the browser closes), and also when the computer's screen locks.
@@ -72,7 +74,7 @@ needed in the zip: `manifest.json`, `LICENSE`, `_locales/`, `icons/` and `src/`.
 with **Load unpacked** in `chrome://extensions`. This way you check that no file is missing.
 
 ```bash
-unzip dist/authenticator-extension-1.0.1.zip -d ~/authenticator-1.0.1
+unzip dist/authenticator-extension-1.1.0.zip -d ~/authenticator-1.1.0
 ```
 
 **Publishing on the Chrome Web Store.**
@@ -139,6 +141,7 @@ src/lib/
   accounts.js          account validation and normalization
   vault.js             encrypted vault (chrome.storage.local + chrome.storage.session)
   qr.js                QR reading from images (jsQR, loaded only when scanning)
+  qrencode.js          QR generation (to move an account to another app)
   importer.js          cumulative import of several QR codes (shared by popup/scanner)
   sites.js             which accounts belong to the open site
   autofill.js          fills in the code on the page's field
