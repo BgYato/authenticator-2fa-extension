@@ -11,9 +11,10 @@ $('#language').append(
 );
 
 export async function openSettings() {
-  const { autoLockMinutes, clipboardClearSeconds, autofill, autoSubmit, language } = await vault.getSettings();
+  const { autoLockMinutes, clipboardClearSeconds, autofill, autoSubmit, sortOrder, language } = await vault.getSettings();
   $('#language').value = language in LANGUAGES ? language : 'auto';
   $('#autolock').value = String(autoLockMinutes);
+  $('#sort-order').value = sortOrder;
   $('#clipboard-clear').value = String(clipboardClearSeconds);
   $('#autofill').checked = autofill;
   $('#auto-submit').checked = autoSubmit;
@@ -38,6 +39,12 @@ $('#language').addEventListener('change', async (e) => {
   applyI18n();
   await openSettings();
   $('#language').focus();
+  toast(t('common.settingSaved'));
+});
+
+$('#sort-order').addEventListener('change', async (e) => {
+  state.sortOrder = e.target.value;
+  await vault.saveSettings({ sortOrder: state.sortOrder });
   toast(t('common.settingSaved'));
 });
 

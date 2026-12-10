@@ -22,6 +22,7 @@ async function enter() {
 
 async function init() {
   await loadSite();
+  state.sortOrder = (await vault.getSettings()).sortOrder;
   if (!(await vault.hasVault())) return show('setup');
   const key = await vault.getSessionKey();
   if (!key) return show('unlock');

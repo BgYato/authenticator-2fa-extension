@@ -14,6 +14,7 @@ export const state = {
   lastTouch: 0,
   verifiedAt: 0, // última vez que se confirmó la contraseña para una acción sensible
   site: { tabId: null, host: null }, // pestaña desde la que se abrió el popup
+  sortOrder: 'added', // ajuste de orden de la lista (ver sortAccounts)
 };
 
 /** true si esta página está abierta en una pestaña en vez de en el popup. */
@@ -89,6 +90,22 @@ export function confirmButton(button, confirmLabel, action) {
       button.textContent = original;
     }, 3000);
   });
+}
+
+/**
+ * Copia un texto secreto (un código o un enlace otpauth) y programa el vaciado del portapapeles.
+ * Devuelve el mensaje mostrado.
+ */
+export async function copyCode(code) {
+  await navigator.clipboard.writeText(code);
+  const { clipboardClearSeconds: secs } = await vault.getSettings();
+  if (secs > 0) {
+    // El texto va al documento offscreen para no borrar el portapapeles si ya no lo contiene.
+    chrome.runtime.sendMessage({ type: 'schedule-clipboard-clear', seconds: secs, code }).catch(() => {});
+  }
+  const message = secs > 0 ? t('main.copiedClears', { n: secs }) : t('main.copied');
+  toast(message);
+  return message;
 }
 
 export function persist() {

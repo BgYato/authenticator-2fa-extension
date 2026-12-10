@@ -64,6 +64,7 @@ export default {
   'main.warnTitle': 'Possible fake website',
   'main.nextCode': 'next {code}',
   'main.secondsLeft': '{n} s left',
+  'main.pinned': 'Pinned',
 
   'add.title': 'Add',
   'add.intro': 'In Google Authenticator: Transfer accounts → Export accounts. Then read the QR in one of these ways.',
@@ -93,6 +94,14 @@ export default {
   'edit.confirm': 'Click again to confirm',
   'edit.saved': 'Changes saved',
   'edit.deleted': 'Account deleted',
+  'edit.pin': 'Pin to the top of the list',
+  'edit.transfer': 'Move to another app',
+  'edit.transferHint': 'Shows this account’s QR code so you can scan it with your phone app or another authenticator.',
+  'edit.showQr': 'Show QR code',
+  'edit.qrAlt': 'Account QR code',
+  'edit.transferWarn': 'It contains the secret key: do not share it or take screenshots.',
+  'edit.copyUri': 'Copy otpauth link',
+  'edit.transferPrompt': 'Enter your password to show this account’s key.',
 
   'settings.title': 'Settings',
   'settings.secGeneral': 'General',
@@ -150,6 +159,10 @@ export default {
   'settings.wipePrompt': 'Enter your password to delete all accounts. This cannot be undone.',
   'settings.wiped': 'Data deleted',
   'settings.about': 'Version {version} · Made by {author}',
+  'settings.sortOrder': 'Sort accounts',
+  'settings.sortAdded': 'By date added',
+  'settings.sortName': 'Alphabetically',
+  'settings.sortHint': 'Pinned accounts (★) always come first. Pin them from Edit.',
 
   'scan.title': 'Scan QR',
   'scan.unlockIntro': 'Enter your password to continue.',

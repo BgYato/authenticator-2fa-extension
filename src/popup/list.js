@@ -1,10 +1,10 @@
 import * as vault from '../lib/vault.js';
 import { generateCode, secondsRemaining } from '../lib/totp.js';
-import { formatCode } from '../lib/accounts.js';
+import { formatCode, sortAccounts } from '../lib/accounts.js';
 import { hostOf, matchAccounts, baseDomain, shouldOfferSite, siteCheck } from '../lib/sites.js';
 import { fillInTab } from '../lib/autofill.js';
 import { $, el, toast, t } from '../ui/dom.js';
-import { state, onShow, persist } from './ui.js';
+import { state, onShow, persist, copyCode } from './ui.js';
 import { openEdit } from './edit.js';
 
 /** Pestaña activa: con activeTab, su URL solo está disponible tras pulsar el icono o el atajo. */
@@ -31,7 +31,7 @@ function renderList() {
   $('#empty').hidden = hasAccounts;
   $('#search').hidden = !hasAccounts;
 
-  const visible = state.accounts.filter((a) =>
+  const visible = sortAccounts(state.accounts, state.sortOrder).filter((a) =>
     !query || [a.issuer, a.account, ...(a.domains || [])].join(' ').toLowerCase().includes(query),
   );
   // Las cuentas del sitio abierto (que se ve en la cabecera) van primero, y Enter usa la primera.
@@ -83,6 +83,7 @@ function renderRow(acc) {
     avatar,
     el('div', { class: 'text' },
       el('div', { class: 'label' },
+        acc.pinned ? el('span', { class: 'pin', title: t('main.pinned'), 'aria-label': t('main.pinned') }, '★') : null,
         el('span', { class: 'issuer' }, name),
         acc.issuer && acc.account ? el('span', { class: 'name' }, acc.account) : null,
       ),
@@ -290,18 +291,6 @@ function confirmSite(acc, check) {
 $('#site-warning-cancel').addEventListener('click', () => resolveWarning?.(null));
 $('#site-warning-once').addEventListener('click', () => resolveWarning?.('once'));
 $('#site-warning-remember').addEventListener('click', () => resolveWarning?.('remember'));
-
-async function copyCode(code) {
-  await navigator.clipboard.writeText(code);
-  const { clipboardClearSeconds: secs } = await vault.getSettings();
-  if (secs > 0) {
-    // El código va al documento offscreen para no borrar el portapapeles si ya no lo contiene.
-    chrome.runtime.sendMessage({ type: 'schedule-clipboard-clear', seconds: secs, code }).catch(() => {});
-  }
-  const message = secs > 0 ? t('main.copiedClears', { n: secs }) : t('main.copied');
-  toast(message);
-  return message;
-}
 
 async function nextHotp(acc) {
   acc.counter += 1;

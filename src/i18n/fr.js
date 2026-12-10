@@ -64,6 +64,7 @@ export default {
   'main.warnTitle': 'Site peut-être frauduleux',
   'main.nextCode': 'suivant {code}',
   'main.secondsLeft': '{n} s restantes',
+  'main.pinned': 'Épinglé',
 
   'add.title': 'Ajouter',
   'add.intro': 'Dans Google Authenticator : Transférer des comptes → Exporter des comptes. Puis lisez le QR de l’une de ces façons.',
@@ -93,6 +94,14 @@ export default {
   'edit.confirm': 'Cliquez à nouveau pour confirmer',
   'edit.saved': 'Modifications enregistrées',
   'edit.deleted': 'Compte supprimé',
+  'edit.pin': 'Épingler en haut de la liste',
+  'edit.transfer': 'Transférer vers une autre app',
+  'edit.transferHint': 'Affiche le QR code de ce compte pour le scanner avec l’app du téléphone ou un autre authentificateur.',
+  'edit.showQr': 'Afficher le QR code',
+  'edit.qrAlt': 'QR code du compte',
+  'edit.transferWarn': 'Il contient la clé secrète : ne le partagez pas et n’en faites pas de capture.',
+  'edit.copyUri': 'Copier le lien otpauth',
+  'edit.transferPrompt': 'Saisissez votre mot de passe pour afficher la clé de ce compte.',
 
   'settings.title': 'Réglages',
   'settings.secGeneral': 'Général',
@@ -150,6 +159,10 @@ export default {
   'settings.wipePrompt': 'Saisissez votre mot de passe pour supprimer tous les comptes. Action irréversible.',
   'settings.wiped': 'Données supprimées',
   'settings.about': 'Version {version} · Créé par {author}',
+  'settings.sortOrder': 'Trier les comptes',
+  'settings.sortAdded': 'Par date d’ajout',
+  'settings.sortName': 'Par ordre alphabétique',
+  'settings.sortHint': 'Les comptes épinglés (★) apparaissent toujours en premier. Épinglez-les depuis Modifier.',
 
   'scan.title': 'Scanner un QR',
   'scan.unlockIntro': 'Saisissez votre mot de passe pour continuer.',

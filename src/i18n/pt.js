@@ -64,6 +64,7 @@ export default {
   'main.warnTitle': 'Possível site falso',
   'main.nextCode': 'próximo {code}',
   'main.secondsLeft': 'Faltam {n} s',
+  'main.pinned': 'Fixada',
 
   'add.title': 'Adicionar',
   'add.intro': 'No Google Authenticator: Transferir contas → Exportar contas. Depois leia o QR de uma destas formas.',
@@ -93,6 +94,14 @@ export default {
   'edit.confirm': 'Clique de novo para confirmar',
   'edit.saved': 'Alterações salvas',
   'edit.deleted': 'Conta excluída',
+  'edit.pin': 'Fixar no topo da lista',
+  'edit.transfer': 'Passar para outro app',
+  'edit.transferHint': 'Mostra o QR desta conta para escaneá-lo com o app do celular ou outro autenticador.',
+  'edit.showQr': 'Mostrar QR',
+  'edit.qrAlt': 'QR da conta',
+  'edit.transferWarn': 'Contém a chave secreta: não o compartilhe nem faça capturas de tela.',
+  'edit.copyUri': 'Copiar link otpauth',
+  'edit.transferPrompt': 'Digite sua senha para mostrar a chave desta conta.',
 
   'settings.title': 'Configurações',
   'settings.secGeneral': 'Geral',
@@ -150,6 +159,10 @@ export default {
   'settings.wipePrompt': 'Digite sua senha para apagar todas as contas. Isso não pode ser desfeito.',
   'settings.wiped': 'Dados apagados',
   'settings.about': 'Versão {version} · Feito por {author}',
+  'settings.sortOrder': 'Ordenar contas',
+  'settings.sortAdded': 'Por ordem de adição',
+  'settings.sortName': 'Em ordem alfabética',
+  'settings.sortHint': 'As contas fixadas (★) aparecem sempre primeiro. Fixe-as em Editar.',
 
   'scan.title': 'Escanear QR',
   'scan.unlockIntro': 'Digite sua senha para continuar.',
