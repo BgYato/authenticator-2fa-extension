@@ -171,6 +171,7 @@ body:not(.in-tab) [data-view="main"] { display: flex; flex-direction: column; ma
 }
 .account .label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .account .issuer { font-weight: 500; }
+.account .pin { color: var(--muted); margin-right: 4px; font-size: 11px; }
 .account .name { color: var(--muted); margin-left: 6px; }
 .account .code {
   font: 500 22px/1.3 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
@@ -276,6 +277,10 @@ label.spaced { margin-top: 16px; }
 .sec.danger .box { border-color: var(--danger); }
 label.check { flex-direction: row; align-items: center; gap: 8px; cursor: pointer; margin-top: 16px; }
 label.check input { width: auto; margin: 0; accent-color: var(--text); }
+/* QR para pasar una cuenta a otra app: siempre oscuro sobre blanco para que lo lea la cámara */
+.transfer { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.transfer canvas { border-radius: 4px; image-rendering: pixelated; }
+.transfer .warn { color: var(--danger); text-align: center; }
 .row-line { display: flex; align-items: baseline; gap: 8px; margin: 16px 0 0; }
 .row-line .link { margin-left: auto; }
 kbd {

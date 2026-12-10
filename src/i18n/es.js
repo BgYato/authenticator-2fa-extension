@@ -72,6 +72,7 @@ export default {
   'main.warnTitle': 'Posible web falsa',
   'main.nextCode': 'siguiente {code}',
   'main.secondsLeft': 'Quedan {n} s',
+  'main.pinned': 'Fijada',
 
   // Añadir
   'add.title': 'Añadir',
@@ -103,6 +104,14 @@ export default {
   'edit.confirm': 'Pulsa otra vez para confirmar',
   'edit.saved': 'Cambios guardados',
   'edit.deleted': 'Cuenta eliminada',
+  'edit.pin': 'Fijar arriba de la lista',
+  'edit.transfer': 'Pasar a otra app',
+  'edit.transferHint': 'Muestra el QR de esta cuenta para escanearlo con la app del móvil u otro autenticador.',
+  'edit.showQr': 'Mostrar QR',
+  'edit.qrAlt': 'QR de la cuenta',
+  'edit.transferWarn': 'Contiene la clave secreta: no lo compartas ni hagas capturas.',
+  'edit.copyUri': 'Copiar enlace otpauth',
+  'edit.transferPrompt': 'Escribe tu contraseña para mostrar la clave de esta cuenta.',
 
   // Ajustes
   'settings.title': 'Ajustes',
@@ -119,7 +128,9 @@ export default {
   'settings.onBrowserClose': 'Al cerrar el navegador',
   'settings.autolockHint': 'También se bloquea al bloquear la pantalla del equipo.',
   'settings.autofill': 'Rellenar el código en la página',
-  'settings.autofillHint': 'Al pulsar un código, si la página tiene un campo para él se rellena en vez de copiarse.',
+  'settings.autofillHint': 'Al pulsar un código, si la página tiene un campo para él se rellena en vez de copiarse. También puedes hacer clic derecho en un campo → «Rellenar código 2FA».',
+  'settings.autoSubmit': 'Continuar automáticamente',
+  'settings.autoSubmitHint': 'Tras rellenar el código, pulsa el botón de enviar o continuar de la página.',
   'settings.shortcut': 'Atajo para abrir:',
   'settings.change': 'Cambiar',
   'settings.unassigned': 'sin asignar',
@@ -159,6 +170,10 @@ export default {
   'settings.wipePrompt': 'Escribe tu contraseña para borrar todas las cuentas. No se puede deshacer.',
   'settings.wiped': 'Datos borrados',
   'settings.about': 'Versión {version} · Hecho por {author}',
+  'settings.sortOrder': 'Ordenar cuentas',
+  'settings.sortAdded': 'Por orden de alta',
+  'settings.sortName': 'Alfabéticamente',
+  'settings.sortHint': 'Las cuentas fijadas (★) van siempre primero. Se fijan desde Editar.',
 
   // Escáner con cámara
   'scan.title': 'Escanear QR',
@@ -233,4 +248,7 @@ export default {
   'vault.notBackup': 'El archivo no es una copia de seguridad de esta extensión.',
   'vault.backupParams': 'La copia de seguridad tiene parámetros de cifrado no válidos.',
   'vault.backupWrong': 'Contraseña incorrecta o copia dañada.',
+
+  // Menú contextual
+  'menu.fill': 'Rellenar código 2FA',
 };

@@ -64,6 +64,7 @@ export default {
   'main.warnTitle': 'Possible fake website',
   'main.nextCode': 'next {code}',
   'main.secondsLeft': '{n} s left',
+  'main.pinned': 'Pinned',
 
   'add.title': 'Add',
   'add.intro': 'In Google Authenticator: Transfer accounts → Export accounts. Then read the QR in one of these ways.',
@@ -93,6 +94,14 @@ export default {
   'edit.confirm': 'Click again to confirm',
   'edit.saved': 'Changes saved',
   'edit.deleted': 'Account deleted',
+  'edit.pin': 'Pin to the top of the list',
+  'edit.transfer': 'Move to another app',
+  'edit.transferHint': 'Shows this account’s QR code so you can scan it with your phone app or another authenticator.',
+  'edit.showQr': 'Show QR code',
+  'edit.qrAlt': 'Account QR code',
+  'edit.transferWarn': 'It contains the secret key: do not share it or take screenshots.',
+  'edit.copyUri': 'Copy otpauth link',
+  'edit.transferPrompt': 'Enter your password to show this account’s key.',
 
   'settings.title': 'Settings',
   'settings.secGeneral': 'General',
@@ -108,7 +117,9 @@ export default {
   'settings.onBrowserClose': 'When the browser closes',
   'settings.autolockHint': 'It also locks when the computer screen is locked.',
   'settings.autofill': 'Fill in the code on the page',
-  'settings.autofillHint': 'When you click a code, if the page has a field for it, it is filled in instead of copied.',
+  'settings.autofillHint': 'When you click a code, if the page has a field for it, it is filled in instead of copied. You can also right-click a field → “Fill in 2FA code”.',
+  'settings.autoSubmit': 'Continue automatically',
+  'settings.autoSubmitHint': 'After filling in the code, click the page’s submit or continue button.',
   'settings.shortcut': 'Shortcut to open:',
   'settings.change': 'Change',
   'settings.unassigned': 'not set',
@@ -148,6 +159,10 @@ export default {
   'settings.wipePrompt': 'Enter your password to delete all accounts. This cannot be undone.',
   'settings.wiped': 'Data deleted',
   'settings.about': 'Version {version} · Made by {author}',
+  'settings.sortOrder': 'Sort accounts',
+  'settings.sortAdded': 'By date added',
+  'settings.sortName': 'Alphabetically',
+  'settings.sortHint': 'Pinned accounts (★) always come first. Pin them from Edit.',
 
   'scan.title': 'Scan QR',
   'scan.unlockIntro': 'Enter your password to continue.',
@@ -217,4 +232,7 @@ export default {
   'vault.notBackup': 'The file is not a backup from this extension.',
   'vault.backupParams': 'The backup has invalid encryption parameters.',
   'vault.backupWrong': 'Incorrect password or damaged backup.',
+
+  // Menú contextual
+  'menu.fill': 'Fill in 2FA code',
 };

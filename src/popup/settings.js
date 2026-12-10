@@ -11,11 +11,14 @@ $('#language').append(
 );
 
 export async function openSettings() {
-  const { autoLockMinutes, clipboardClearSeconds, autofill, language } = await vault.getSettings();
+  const { autoLockMinutes, clipboardClearSeconds, autofill, autoSubmit, sortOrder, language } = await vault.getSettings();
   $('#language').value = language in LANGUAGES ? language : 'auto';
   $('#autolock').value = String(autoLockMinutes);
+  $('#sort-order').value = sortOrder;
   $('#clipboard-clear').value = String(clipboardClearSeconds);
   $('#autofill').checked = autofill;
+  $('#auto-submit').checked = autoSubmit;
+  $('#auto-submit').disabled = !autofill;
   $('#clipboard-verify').checked = await chrome.permissions.contains(CLIPBOARD_READ).catch(() => false);
   $('#clipboard-verify').disabled = clipboardClearSeconds === 0;
   const commands = await chrome.commands.getAll().catch(() => []);
@@ -39,6 +42,12 @@ $('#language').addEventListener('change', async (e) => {
   toast(t('common.settingSaved'));
 });
 
+$('#sort-order').addEventListener('change', async (e) => {
+  state.sortOrder = e.target.value;
+  await vault.saveSettings({ sortOrder: state.sortOrder });
+  toast(t('common.settingSaved'));
+});
+
 $('#autolock').addEventListener('change', async (e) => {
   await vault.saveSettings({ autoLockMinutes: Number(e.target.value) });
   toast(t('common.settingSaved'));
@@ -46,6 +55,12 @@ $('#autolock').addEventListener('change', async (e) => {
 
 $('#autofill').addEventListener('change', async (e) => {
   await vault.saveSettings({ autofill: e.target.checked });
+  $('#auto-submit').disabled = !e.target.checked;
+  toast(t('common.settingSaved'));
+});
+
+$('#auto-submit').addEventListener('change', async (e) => {
+  await vault.saveSettings({ autoSubmit: e.target.checked });
   toast(t('common.settingSaved'));
 });
 

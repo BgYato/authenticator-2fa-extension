@@ -1,6 +1,6 @@
 # Privacy Policy — Authenticator 2FA
 
-*Last updated: November 26, 2026* · [Versión en español](#política-de-privacidad--authenticator-2fa)
+*Last updated: December 10, 2026* · [Versión en español](#política-de-privacidad--authenticator-2fa)
 
 Authenticator 2FA is a browser extension that shows two-factor authentication (2FA) codes.
 It is built so that your data never leaves your device.
@@ -8,8 +8,8 @@ It is built so that your data never leaves your device.
 ## Data the extension handles
 
 - **2FA accounts:** service name, account name and secret key of each account you import.
-- **Settings:** language, auto-lock time, clipboard and autofill preferences, and the websites
-  you associate with each account.
+- **Settings:** language, auto-lock time, list order, clipboard and autofill preferences, the
+  websites you associate with each account and which accounts you pin.
 
 ## How it is stored
 
@@ -31,8 +31,10 @@ It is built so that your data never leaves your device.
 
 - **Camera:** only when you open the QR scanner, and only after the browser asks for your
   permission. The video is processed locally and never saved.
-- **Current tab** (`activeTab`, `scripting`): only on the tab where you open the extension, to
-  read a QR code shown on it, suggest the matching account and fill in the code. Never in the background.
+- **Current tab** (`activeTab`, `scripting`): only on the tab where you open the extension or use
+  the right-click option, to read a QR code shown on it, suggest the matching account and fill in
+  the code. Never in the background.
+- **Context menu** (`contextMenus`): adds "Fill in 2FA code" when you right-click a text field.
 - **Clipboard:** to copy a code and clear it after the time you choose. Reading the clipboard is
   optional and only used to check whether it still contains the copied code.
 - **Storage, alarms, idle, offscreen:** to keep the encrypted vault, auto-lock it and clear the clipboard.
@@ -50,7 +52,7 @@ Questions or issues: [github.com/BgYato/authenticator-2fa-extension/issues](http
 
 # Política de privacidad — Authenticator 2FA
 
-*Última actualización: 26 de noviembre de 2026*
+*Última actualización: 10 de diciembre de 2026*
 
 Authenticator 2FA es una extensión de navegador que muestra códigos de verificación en dos pasos
 (2FA). Está hecha para que tus datos no salgan nunca de tu equipo.
@@ -58,8 +60,8 @@ Authenticator 2FA es una extensión de navegador que muestra códigos de verific
 ## Datos que maneja
 
 - **Cuentas 2FA:** nombre del servicio, nombre de la cuenta y clave secreta de cada cuenta que importes.
-- **Ajustes:** idioma, tiempo de autobloqueo, preferencias de portapapeles y autorrelleno, y los
-  sitios web que asocies a cada cuenta.
+- **Ajustes:** idioma, tiempo de autobloqueo, orden de la lista, preferencias de portapapeles y
+  autorrelleno, los sitios web que asocies a cada cuenta y qué cuentas fijas.
 
 ## Cómo se guardan
 
@@ -81,8 +83,10 @@ Authenticator 2FA es una extensión de navegador que muestra códigos de verific
 
 - **Cámara:** solo al abrir el escáner de QR y solo después de que el navegador te pida permiso.
   El vídeo se procesa en local y no se guarda.
-- **Pestaña actual** (`activeTab`, `scripting`): solo en la pestaña donde abres la extensión, para
-  leer un QR que se muestre en ella, sugerir la cuenta y rellenar el código. Nunca en segundo plano.
+- **Pestaña actual** (`activeTab`, `scripting`): solo en la pestaña donde abres la extensión o usas
+  la opción del clic derecho, para leer un QR que se muestre en ella, sugerir la cuenta y rellenar
+  el código. Nunca en segundo plano.
+- **Menú contextual** (`contextMenus`): añade «Rellenar código 2FA» al hacer clic derecho en un campo de texto.
 - **Portapapeles:** para copiar un código y vaciarlo pasado el tiempo que elijas. Leer el
   portapapeles es opcional y solo sirve para comprobar si todavía contiene el código copiado.
 - **Almacenamiento, alarmas, inactividad, documento oculto:** para guardar la bóveda cifrada,

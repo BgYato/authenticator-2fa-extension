@@ -6,7 +6,7 @@ Extensión de Chrome (Manifest V3) para ver tus códigos 2FA (TOTP/HOTP) desde e
 Importa las cuentas desde el **QR de exportación de Google Authenticator**
 (`otpauth-migration://`), desde QR/enlaces estándar `otpauth://` o con la clave a mano.
 
-**Versión 1.0.1** · Hecho por [Andrés Yate](https://github.com/BgYato) · Licencia [MIT](LICENSE) · [Política de privacidad](PRIVACY.md) · [Cambios](CHANGELOG.md)
+**Versión 1.1.0** · Hecho por [Andrés Yate](https://github.com/BgYato) · Licencia [MIT](LICENSE) · [Política de privacidad](PRIVACY.md) · [Cambios](CHANGELOG.md)
 
 **[Instálala desde la Chrome Web Store](https://chromewebstore.google.com/detail/authenticator-2fa/eodaapdidnjppknfoflnfhlapogjkehg)**
 
@@ -28,6 +28,8 @@ Importa las cuentas desde el **QR de exportación de Google Authenticator**
 - Cada servicio lleva un avatar con su inicial y un color fijo, para encontrarlo de un vistazo.
 - Al usar un código, la propia fila confirma si se ha rellenado o copiado.
 - Copiar el código con un clic, buscar, editar nombres y eliminar cuentas.
+- **Orden de la lista:** por orden de alta o alfabético (Ajustes → General), y las cuentas fijadas (★, desde Editar) siempre arriba.
+- **Pasar una cuenta a otra app:** en Editar, «Mostrar QR» enseña el QR `otpauth://` de la cuenta para escanearlo con el móvil (o copiar el enlace). Pide la contraseña, como exportar la copia. El QR se genera en local, sin librerías externas.
 - Detección de duplicados al importar.
 - **Bóveda cifrada:** AES-GCM 256 con una clave derivada de tu contraseña maestra (PBKDF2-SHA256, 600 000 iteraciones).
 - Bloqueo automático configurable (5 min, 15 min, 1 h o al cerrar el navegador) y al bloquear la pantalla del equipo.
@@ -35,7 +37,8 @@ Importa las cuentas desde el **QR de exportación de Google Authenticator**
 - Copia de seguridad cifrada para exportar y restaurar las cuentas.
 - Exportar la copia y borrar todo piden la contraseña otra vez, aunque la extensión esté desbloqueada.
 - **Cuentas del sitio abierto primero:** al abrir el popup en `github.com`, la cuenta de GitHub aparece arriba. Se deduce del nombre del servicio. Si usas una cuenta en una web que no reconoce, te pregunta si sugerirla ahí en adelante (y si dices que no, no vuelve a preguntar). También puedes asociar dominios en "Editar → Sitios".
-- **Rellenar el código en la página:** al pulsar un código, si la web tiene un campo de código (`one-time-code`, una casilla por dígito o un campo llamado "código", "otp"…) se rellena directamente en vez de copiarse. No envía el formulario. Desactivable en Ajustes.
+- **Rellenar el código en la página:** al pulsar un código, si la web tiene un campo de código (`one-time-code`, una casilla por dígito o un campo llamado "código", "otp"…) se rellena directamente en vez de copiarse. También puedes hacer clic derecho en un campo → **Rellenar código 2FA**: si una única cuenta es de confianza para el sitio, rellena ese campo directamente; si no, abre el popup para elegir la cuenta y después rellena ese mismo campo. Desactivable en Ajustes.
+- **Continuar automáticamente** (desactivado por defecto): tras rellenar el código, pulsa el botón de enviar o continuar de la página (nunca los de cancelar, volver o reenviar).
 - **Aviso antiphishing:** si la web no es la de la cuenta pero se le parece (`g1thub.com`, `github-login.com`, `github.evil.com`) o la cuenta tiene sitios asociados y este no es ninguno, avisa antes de rellenar o copiar el código. Puedes cancelar, usarlo una vez o recordar el sitio.
 - **Atajo de teclado** `Ctrl+Shift+Y` para abrir el popup (se cambia en `chrome://extensions/shortcuts`). Con la búsqueda enfocada, ↑ ↓ eligen la cuenta y Enter la usa: atajo → Enter → código puesto.
 - El portapapeles se vacía unos segundos después de copiar (configurable). Opcionalmente, solo si todavía contiene el código, para no borrar lo que hayas copiado después.
@@ -71,7 +74,7 @@ necesario: `manifest.json`, `LICENSE`, `_locales/`, `icons/` y `src/`. Necesita 
 con **Cargar descomprimida** en `chrome://extensions`. Así compruebas que no falta ningún archivo.
 
 ```bash
-unzip dist/authenticator-extension-1.0.1.zip -d ~/authenticator-1.0.1
+unzip dist/authenticator-extension-1.1.0.zip -d ~/authenticator-1.1.0
 ```
 
 **Publicar en la Chrome Web Store.**
@@ -138,6 +141,7 @@ src/lib/
   accounts.js          validación y normalización de cuentas
   vault.js             bóveda cifrada (chrome.storage.local + chrome.storage.session)
   qr.js                lectura de QR desde imágenes (jsQR, cargado solo al escanear)
+  qrencode.js          generación de QR (para pasar una cuenta a otra app)
   importer.js          importación acumulativa de varios QR (compartida popup/escáner)
   sites.js             qué cuentas corresponden a la web abierta
   autofill.js          rellenar el código en el campo de la página
@@ -168,7 +172,7 @@ Para añadir un idioma:
   se borra al cerrar el navegador y los content scripts no tienen acceso. Así no tienes que
   escribir la contraseña cada vez que abres el popup, dentro del margen de autobloqueo.
 - La extensión no hace peticiones de red ni carga código remoto. CSP estricta (`script-src 'self'`, sin iframes ni objetos).
-- Permisos: `storage`, `activeTab` y `scripting` (escanear la pestaña, sugerir la cuenta y rellenar el código; solo en la pestaña donde pulsas el icono o el atajo, nunca en segundo plano), `alarms` e `idle` (autobloqueo y bloqueo con la pantalla), `offscreen` y `clipboardWrite` (vaciar el portapapeles tras copiar un código; configurable en Ajustes).
+- Permisos: `storage`, `activeTab` y `scripting` (escanear la pestaña, sugerir la cuenta y rellenar el código; solo en la pestaña donde pulsas el icono, el atajo o el menú del clic derecho, nunca en segundo plano), `contextMenus` (la opción «Rellenar código 2FA» del clic derecho), `alarms` e `idle` (autobloqueo y bloqueo con la pantalla), `offscreen` y `clipboardWrite` (vaciar el portapapeles tras copiar un código; configurable en Ajustes).
   Ninguno muestra advertencias al instalar.
   `clipboardRead` es **opcional**: solo se pide si activas "No borrar si después copias otra cosa" y se puede retirar desactivándolo. Se usa únicamente para comparar el portapapeles con el código copiado antes de vaciarlo.
 - Un service worker borra la clave de la sesión en cuanto vence el tiempo de inactividad o se bloquea la pantalla,

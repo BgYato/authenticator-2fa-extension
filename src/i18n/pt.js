@@ -64,6 +64,7 @@ export default {
   'main.warnTitle': 'Possível site falso',
   'main.nextCode': 'próximo {code}',
   'main.secondsLeft': 'Faltam {n} s',
+  'main.pinned': 'Fixada',
 
   'add.title': 'Adicionar',
   'add.intro': 'No Google Authenticator: Transferir contas → Exportar contas. Depois leia o QR de uma destas formas.',
@@ -93,6 +94,14 @@ export default {
   'edit.confirm': 'Clique de novo para confirmar',
   'edit.saved': 'Alterações salvas',
   'edit.deleted': 'Conta excluída',
+  'edit.pin': 'Fixar no topo da lista',
+  'edit.transfer': 'Passar para outro app',
+  'edit.transferHint': 'Mostra o QR desta conta para escaneá-lo com o app do celular ou outro autenticador.',
+  'edit.showQr': 'Mostrar QR',
+  'edit.qrAlt': 'QR da conta',
+  'edit.transferWarn': 'Contém a chave secreta: não o compartilhe nem faça capturas de tela.',
+  'edit.copyUri': 'Copiar link otpauth',
+  'edit.transferPrompt': 'Digite sua senha para mostrar a chave desta conta.',
 
   'settings.title': 'Configurações',
   'settings.secGeneral': 'Geral',
@@ -108,7 +117,9 @@ export default {
   'settings.onBrowserClose': 'Ao fechar o navegador',
   'settings.autolockHint': 'Também bloqueia quando a tela do computador é bloqueada.',
   'settings.autofill': 'Preencher o código na página',
-  'settings.autofillHint': 'Ao clicar em um código, se a página tiver um campo para ele, ele é preenchido em vez de copiado.',
+  'settings.autofillHint': 'Ao clicar em um código, se a página tiver um campo para ele, ele é preenchido em vez de copiado. Você também pode clicar com o botão direito em um campo → “Preencher código 2FA”.',
+  'settings.autoSubmit': 'Continuar automaticamente',
+  'settings.autoSubmitHint': 'Depois de preencher o código, clica no botão de enviar ou continuar da página.',
   'settings.shortcut': 'Atalho para abrir:',
   'settings.change': 'Alterar',
   'settings.unassigned': 'não definido',
@@ -148,6 +159,10 @@ export default {
   'settings.wipePrompt': 'Digite sua senha para apagar todas as contas. Isso não pode ser desfeito.',
   'settings.wiped': 'Dados apagados',
   'settings.about': 'Versão {version} · Feito por {author}',
+  'settings.sortOrder': 'Ordenar contas',
+  'settings.sortAdded': 'Por ordem de adição',
+  'settings.sortName': 'Em ordem alfabética',
+  'settings.sortHint': 'As contas fixadas (★) aparecem sempre primeiro. Fixe-as em Editar.',
 
   'scan.title': 'Escanear QR',
   'scan.unlockIntro': 'Digite sua senha para continuar.',
@@ -217,4 +232,7 @@ export default {
   'vault.notBackup': 'O arquivo não é um backup desta extensão.',
   'vault.backupParams': 'O backup tem parâmetros de criptografia inválidos.',
   'vault.backupWrong': 'Senha incorreta ou backup danificado.',
+
+  // Menú contextual
+  'menu.fill': 'Preencher código 2FA',
 };

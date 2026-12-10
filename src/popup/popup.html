@@ -140,8 +140,21 @@
       <label><span data-i18n="field.account">Cuenta</span><input name="account"></label>
       <label><span data-i18n="field.sites">Sitios</span><input name="domains" placeholder="github.com, gitlab.com" autocomplete="off"></label>
       <p class="muted small hint" data-i18n="field.sitesHint">Dominios donde sugerir esta cuenta, separados por comas. Si el nombre del servicio coincide con la web, no hace falta.</p>
+      <label class="check"><input type="checkbox" name="pinned"> <span data-i18n="edit.pin">Fijar arriba de la lista</span></label>
       <button class="primary" type="submit" data-i18n="edit.save">Guardar</button>
     </form>
+    <section class="sec">
+      <h3 data-i18n="edit.transfer">Pasar a otra app</h3>
+      <div class="box">
+        <p class="muted small" data-i18n="edit.transferHint">Muestra el QR de esta cuenta para escanearlo con la app del móvil u otro autenticador.</p>
+        <button type="button" id="btn-transfer" data-i18n="edit.showQr">Mostrar QR</button>
+        <div id="transfer" class="transfer" hidden>
+          <canvas id="transfer-qr" role="img" aria-label="QR" data-i18n-label="edit.qrAlt"></canvas>
+          <p class="muted small warn" data-i18n="edit.transferWarn">Contiene la clave secreta: no lo compartas ni hagas capturas.</p>
+          <button type="button" class="link" id="btn-copy-uri" data-i18n="edit.copyUri">Copiar enlace otpauth</button>
+        </div>
+      </div>
+    </section>
     <button type="button" class="link danger" id="btn-delete" data-i18n="edit.delete">Eliminar cuenta</button>
   </section>
 
@@ -159,6 +172,13 @@
             <!-- settings.js añade los idiomas disponibles -->
           </select>
         </label>
+        <label><span data-i18n="settings.sortOrder">Ordenar cuentas</span>
+          <select id="sort-order">
+            <option value="added" data-i18n="settings.sortAdded">Por orden de alta</option>
+            <option value="name" data-i18n="settings.sortName">Alfabéticamente</option>
+          </select>
+        </label>
+        <p class="muted small hint" data-i18n="settings.sortHint">Las cuentas fijadas (★) van siempre primero. Se fijan desde Editar.</p>
         <p class="row-line"><span data-i18n="settings.shortcut">Atajo para abrir:</span> <kbd id="shortcut">…</kbd>
           <button type="button" class="link" id="btn-shortcut" data-i18n="settings.change">Cambiar</button></p>
       </div>
@@ -192,6 +212,8 @@
       <div class="box">
         <label class="check"><input type="checkbox" id="autofill"> <span data-i18n="settings.autofill">Rellenar el código en la página</span></label>
         <p class="muted small hint" data-i18n="settings.autofillHint">Al pulsar un código, si la página tiene un campo para él se rellena en vez de copiarse.</p>
+        <label class="check"><input type="checkbox" id="auto-submit"> <span data-i18n="settings.autoSubmit">Continuar automáticamente</span></label>
+        <p class="muted small hint" data-i18n="settings.autoSubmitHint">Tras rellenar el código, pulsa el botón de enviar o continuar de la página.</p>
         <label><span data-i18n="settings.clipboard">Borrar el código copiado</span>
           <select id="clipboard-clear">
             <option value="10" data-i18n="settings.after10s">Tras 10 segundos</option>

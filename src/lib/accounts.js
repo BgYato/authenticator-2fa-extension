@@ -35,6 +35,7 @@ export function createAccount(input) {
     counter,
     domains: parseDomains(input.domains),
     ignoredDomains: parseDomains(input.ignoredDomains), // sitios donde no volver a preguntar
+    pinned: input.pinned === true, // fijada arriba de la lista
     createdAt: input.createdAt || Date.now(),
   };
 }
@@ -51,4 +52,20 @@ export function formatCode(code) {
   if (!code) return '';
   const half = Math.floor(code.length / 2);
   return `${code.slice(0, half)} ${code.slice(half)}`;
+}
+
+export const SORT_ORDERS = ['added', 'name'];
+
+/**
+ * Orden de la lista: primero las fijadas y luego por fecha de alta ('added', el orden en que
+ * se guardaron) o alfabético por servicio y cuenta ('name'). No modifica el array recibido.
+ */
+export function sortAccounts(accounts, order = 'added') {
+  const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
+  const index = new Map(accounts.map((a, i) => [a, i]));
+  const name = (a) => a.issuer || a.account;
+  return [...accounts].sort((a, b) =>
+    (b.pinned === true) - (a.pinned === true) ||
+    (order === 'name' && (collator.compare(name(a), name(b)) || collator.compare(a.account, b.account))) ||
+    index.get(a) - index.get(b));
 }
